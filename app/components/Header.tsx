@@ -132,7 +132,7 @@ export default function Header() {
       {/* Mobile overlay */}
       <div
         className={`
-          lg:hidden fixed inset-0 top-[72px] z-30
+          lg:hidden fixed inset-0 top-[112px] z-30
           transition-all duration-400
           ${mobileOpen
             ? 'opacity-100 pointer-events-auto'

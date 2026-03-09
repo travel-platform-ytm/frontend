@@ -57,14 +57,14 @@ export default function TourSearchForm() {
         "
       >
         {/* Tabs */}
-        <div className="flex border-b border-white/10">
+        <div className="flex overflow-x-auto border-b border-white/10 scrollbar-none">
           {tabs.map((tab, i) => (
             <button
               key={tab}
               onClick={() => setActiveTab(i)}
               className={`
-                flex-1 px-3 py-4 text-[13px] sm:text-[14px] font-medium tracking-wide
-                transition-all duration-300 relative
+                flex-1 min-w-0 px-2 sm:px-3 py-4 text-[11px] sm:text-[14px] font-medium tracking-wide
+                transition-all duration-300 relative whitespace-nowrap
                 ${activeTab === i
                   ? 'text-gold bg-white/8'
                   : 'text-white/60 hover:text-white/90 hover:bg-white/5'
