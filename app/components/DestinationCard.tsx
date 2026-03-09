@@ -12,18 +12,9 @@ interface DestinationCardProps {
 
 // Gradient placeholders that evoke each destination's atmosphere
 const gradientMap: Record<string, string> = {
-  '/images/maldives.jpg': `
-    linear-gradient(165deg, #0ea5e9 0%, #06b6d4 30%, #22d3ee 50%, #a5f3fc 70%, #e0f2fe 90%),
-    radial-gradient(ellipse 60% 50% at 50% 80%, rgba(255,255,255,0.3) 0%, transparent 70%)
-  `,
-  '/images/seychelles.jpg': `
-    linear-gradient(150deg, #065f46 0%, #059669 25%, #10b981 50%, #34d399 70%, #6ee7b7 90%),
-    radial-gradient(ellipse 70% 40% at 30% 70%, rgba(14,140,164,0.4) 0%, transparent 60%)
-  `,
-  '/images/greece.jpg': `
-    linear-gradient(160deg, #1e3a5f 0%, #1d4ed8 25%, #3b82f6 45%, #93c5fd 65%, #f0f9ff 90%),
-    radial-gradient(ellipse 50% 50% at 70% 30%, rgba(255,255,255,0.25) 0%, transparent 60%)
-  `,
+  '/images/maldives.jpg': 'linear-gradient(165deg, #0ea5e9 0%, #06b6d4 30%, #22d3ee 50%, #a5f3fc 70%, #e0f2fe 90%)',
+  '/images/seychelles.jpg': 'linear-gradient(150deg, #065f46 0%, #059669 25%, #10b981 50%, #34d399 70%, #6ee7b7 90%)',
+  '/images/greece.jpg': 'linear-gradient(160deg, #1e3a5f 0%, #1d4ed8 25%, #3b82f6 45%, #93c5fd 65%, #f0f9ff 90%)',
 }
 
 const fallbackGradient = `linear-gradient(160deg, #0E8CA4 0%, #1A1A2E 100%)`
@@ -38,7 +29,6 @@ export default function DestinationCard({
   const [imgLoaded, setImgLoaded] = useState(false)
 
   const gradient = gradientMap[image] || fallbackGradient
-  const showGradient = imgError || !imgLoaded
 
   return (
     <article
@@ -53,7 +43,7 @@ export default function DestinationCard({
       "
     >
       {/* Image / gradient area */}
-      <div className="relative w-full aspect-[4/3] overflow-hidden">
+      <div className="relative w-full overflow-hidden" style={{ aspectRatio: '4/3' }}>
         {/* Gradient placeholder — always rendered as base layer */}
         <div
           className="absolute inset-0 z-0"
