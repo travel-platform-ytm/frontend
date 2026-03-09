@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import TourSearchForm from './TourSearchForm'
 
 export default function HeroSection() {
@@ -12,37 +13,21 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background — CSS gradient ocean/sky (replace with hero-bg.jpg when available) */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          background: `
-            radial-gradient(ellipse 120% 80% at 50% 100%, #0a3d5c 0%, transparent 70%),
-            radial-gradient(ellipse 80% 50% at 80% 20%, #0e6e8c 0%, transparent 50%),
-            linear-gradient(175deg, #061926 0%, #0c3547 25%, #0E8CA4 50%, #1a6b7a 70%, #0a2d3f 100%)
-          `,
-        }}
+      {/* Background photo */}
+      <Image
+        src="/images/hero-bg.jpg"
+        alt="Тропический океан"
+        fill
+        priority
+        className="object-cover z-0"
+        sizes="100vw"
       />
 
-      {/* Animated wave shapes for depth */}
-      <div className="absolute inset-0 z-0 opacity-30">
-        <div
-          className="absolute bottom-0 left-0 right-0 h-[40%]"
-          style={{
-            background: `
-              radial-gradient(ellipse 100% 60% at 30% 100%, rgba(14,140,164,0.5) 0%, transparent 60%),
-              radial-gradient(ellipse 80% 40% at 70% 90%, rgba(197,165,90,0.15) 0%, transparent 50%)
-            `,
-          }}
-        />
-      </div>
-
-      {/* Subtle grain texture overlay */}
+      {/* Color overlay for brand consistency */}
       <div
-        className="absolute inset-0 z-[1] opacity-[0.04] pointer-events-none mix-blend-overlay"
+        className="absolute inset-0 z-[1]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-          backgroundSize: '128px 128px',
+          background: 'linear-gradient(175deg, rgba(6,25,38,0.7) 0%, rgba(14,140,164,0.3) 50%, rgba(10,45,63,0.7) 100%)',
         }}
       />
 
